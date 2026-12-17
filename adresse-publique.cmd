@@ -1,0 +1,4 @@
+@echo off
+rem Affiche l'adresse publique actuelle de StockPilot (tunnel Cloudflare Quick Tunnel).
+cd /d "%~dp0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$log = Join-Path (Get-Location) 'data\public\tunnel.log'; if (-not (Test-Path $log)) { Write-Host 'Aucun tunnel public demarre. Lancez publier-stockpilot.cmd.'; exit }; $raw = Get-Content $log -Raw; $m = [regex]::Matches($raw, 'https://[a-z0-9-]+\.trycloudflare\.com'); if ($m.Count -eq 0) { Write-Host 'Adresse publique introuvable pour le moment (tunnel en cours de demarrage ?).'; exit }; Write-Host ''; Write-Host ('Adresse publique StockPilot : ' + $m[$m.Count - 1].Value); Write-Host 'Comptes de demonstration : admin@stockpilot.demo / Admin123!  ou  gestion@stockpilot.demo / Gestion123!'; Write-Host 'Cette adresse est temporaire et peut changer apres une reconnexion.'; Write-Host ''"

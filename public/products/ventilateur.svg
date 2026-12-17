@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8EB"/>
+      <stop offset="1" stop-color="#FDE3B0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D97706"/>
+      <stop offset="1" stop-color="#0C1938"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0C1938" flood-opacity="0.2"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0C1938" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <circle cx="90" cy="80" r="180" fill="url(#glow)"/>
+  <circle cx="420" cy="420" r="130" fill="#D97706" opacity="0.08"/>
+  <circle cx="70" cy="410" r="56" fill="none" stroke="#D97706" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="410" cy="70" r="34" fill="none" stroke="#D97706" stroke-opacity="0.18" stroke-width="2"/>
+  
+  <g filter="url(#shadow)">
+    <circle cx="240" cy="196" r="126" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="240" cy="196" r="108" fill="none" stroke="#F59E0B" stroke-width="5" opacity="0.45"/>
+    <circle cx="240" cy="196" r="76" fill="none" stroke="#F59E0B" stroke-width="4" opacity="0.3"/>
+    <g fill="#2F6BFF">
+      <path d="M240 196c-26-32-18-78 16-92 8 36-2 68-16 92z"/>
+      <path d="M240 196c26-32 18-78-16-92-8 36 2 68 16 92z" fill="#5B88FF"/>
+    </g>
+    <g fill="#2F6BFF" transform="rotate(120 240 196)">
+      <path d="M240 196c-26-32-18-78 16-92 8 36-2 68-16 92z"/>
+      <path d="M240 196c26-32 18-78-16-92-8 36 2 68 16 92z" fill="#5B88FF"/>
+    </g>
+    <g fill="#2F6BFF" transform="rotate(240 240 196)">
+      <path d="M240 196c-26-32-18-78 16-92 8 36-2 68-16 92z"/>
+      <path d="M240 196c26-32 18-78-16-92-8 36 2 68 16 92z" fill="#5B88FF"/>
+    </g>
+    <circle cx="240" cy="196" r="20" fill="#0C1938"/>
+    <circle cx="240" cy="196" r="8" fill="#8FB0FF"/>
+    <rect x="222" y="322" width="36" height="58" rx="14" fill="#0C1938"/>
+    <rect x="164" y="374" width="152" height="30" rx="15" fill="#14244B"/>
+    <circle cx="286" cy="389" r="5" fill="#5B88FF"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="42" y="104" width="96" height="58" rx="16" fill="#FFFFFF"/>
+    <text x="90" y="128" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">BATTERIE</text>
+    <text x="90" y="149" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0C1938">4 000</text>
+  </g>
+
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#0C1938"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0C1938" flood-opacity="0.2"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0C1938" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <circle cx="90" cy="80" r="180" fill="url(#glow)"/>
+  <circle cx="420" cy="420" r="130" fill="#475569" opacity="0.08"/>
+  <circle cx="70" cy="410" r="56" fill="none" stroke="#475569" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="410" cy="70" r="34" fill="none" stroke="#475569" stroke-opacity="0.18" stroke-width="2"/>
+  
+  <g filter="url(#shadow)">
+    <path d="M196 110c0-30 88-30 88 0" fill="none" stroke="#0C1938" stroke-width="14" stroke-linecap="round"/>
+    <rect x="132" y="108" width="216" height="284" rx="62" fill="#14244B"/>
+    <rect x="152" y="128" width="176" height="244" rx="48" fill="#1E3A8A"/>
+    <path d="M152 206c48-20 128-20 176 0v96c-44 24-132 24-176 0z" fill="#2F6BFF"/>
+    <path d="M152 206c48-20 128-20 176 0" fill="none" stroke="#0C1938" stroke-width="6"/>
+    <rect x="218" y="214" width="44" height="22" rx="10" fill="#0C1938"/>
+    <circle cx="240" cy="225" r="5" fill="#8FB0FF"/>
+    <rect x="190" y="276" width="100" height="56" rx="16" fill="#16305F"/>
+    <path d="M206 296h68M206 312h44" stroke="#5B88FF" stroke-width="6" stroke-linecap="round"/>
+    <rect x="128" y="250" width="20" height="72" rx="10" fill="#0C1938"/>
+    <rect x="332" y="250" width="20" height="72" rx="10" fill="#0C1938"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="292" y="74" width="142" height="62" rx="18" fill="#FFFFFF"/>
+    <text x="363" y="100" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">ORDINATEUR</text>
+    <text x="363" y="122" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="800" fill="#0C1938">15,6"</text>
+  </g>
+
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF7ED"/>
+      <stop offset="1" stop-color="#FED7AA"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EA580C"/>
+      <stop offset="1" stop-color="#0C1938"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0C1938" flood-opacity="0.2"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0C1938" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <circle cx="90" cy="80" r="180" fill="url(#glow)"/>
+  <circle cx="420" cy="420" r="130" fill="#EA580C" opacity="0.08"/>
+  <circle cx="70" cy="410" r="56" fill="none" stroke="#EA580C" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="410" cy="70" r="34" fill="none" stroke="#EA580C" stroke-opacity="0.18" stroke-width="2"/>
+  
+  <g filter="url(#shadow)">
+    <path d="M184 110h112l28 40 30 40-36 22 6 132H152l6-132-36-22 30-40z" fill="#FFFFFF"/>
+    <path d="M194 110h92l16 26H178z" fill="#C3CFE7"/>
+    <rect x="230" y="84" width="20" height="30" rx="8" fill="#0C1938"/>
+    <path d="M150 230l-42-26-6 26 48 34z" fill="#0C1938"/>
+    <rect x="180" y="256" width="120" height="68" rx="16" fill="#EEF4FF"/>
+    <rect x="196" y="278" width="60" height="10" rx="5" fill="#94A9D1"/>
+    <rect x="196" y="296" width="40" height="8" rx="4" fill="#C3CFE7"/>
+    <circle cx="282" cy="292" r="9" fill="#F59E0B"/>
+    <rect x="140" y="398" width="200" height="28" rx="14" fill="#0C1938"/>
+    <circle cx="240" cy="412" r="5" fill="#F59E0B"/>
+  </g>
+  <g fill="none" stroke="#D97706" stroke-width="6" stroke-linecap="round" opacity="0.65">
+    <path d="M340 120c-14 14 14 26 0 42"/>
+    <path d="M362 102c-18 18 18 32 0 52"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="38" y="118" width="94" height="58" rx="16" fill="#FFFFFF"/>
+    <text x="85" y="142" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">VOLUME</text>
+    <text x="85" y="163" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0C1938">1,7 L</text>
+  </g>
+
+</svg>
