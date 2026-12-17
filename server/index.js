@@ -174,6 +174,7 @@ app.use((err, _req, res, _next) => {
 seedIfEmpty();
 
 export { app };
+export default app;
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
