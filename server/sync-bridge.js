@@ -18,6 +18,9 @@ export function createSyncDb(workerUrl, workerData = {}) {
   const worker = new Worker(workerUrl, {
     workerData: { ...workerData, control: controlSab, data: dataSab },
   });
+  // Permet aux scripts ponctuels (seed/reset) de se terminer une fois le travail fini,
+  // sans empêcher le serveur HTTP de rester actif tant qu'il écoute.
+  worker.unref();
   worker.on('error', (error) => {
     console.error('[StockPilot] Erreur du worker base de données :', error);
   });
