@@ -105,9 +105,44 @@ stockpilot/
 └─ data/              Base SQLite (générée)
 ```
 
-## Publication sur Internet (démonstration)
+## Publication sur Internet
 
-Une instance publique séparée peut être exposée sans toucher aux données locales de `data/stockpilot.db` :
+### Site en ligne permanent (Vercel + Neon PostgreSQL)
+
+- **Adresse publique** : **https://stockpilot-teal-nine.vercel.app**
+- **Dépôt GitHub** : https://github.com/Fidel229/StockPilot (branche `main`)
+- Le frontend (build Vite) est servi par Vercel ; l'API Express tourne dans une fonction serverless (`api/index.js`) avec un délai maximal de 60 s.
+- La base en ligne est un PostgreSQL **Neon** (région Europe) configuré via la variable `DATABASE_URL`. Le schéma PostgreSQL est dans `server/pg-schema.js`, et `server/db-postgres.js` + `server/pg-worker.js` exécutent le code SQL existant au-dessus du pilote `pg`.
+- Variables d'environnement Vercel (Production + Preview) : `DATABASE_URL` (chaîne de connexion Neon, chiffrée) et `COOKIE_SECURE=true`. Ne **pas** définir `EXPOSE_RESET_TOKEN` en production.
+- Comptes de démonstration : `admin@stockpilot.demo / Admin123!` (administrateur) ou `gestion@stockpilot.demo / Gestion123!` (gestionnaire).
+- Les données locales (`data/stockpilot.db`, SQLite, avec le compte « Simon ») restent intactes et ne sont jamais envoyées sur Neon.
+
+Première initialisation de la base de démonstration Neon (facultatif : la fonction la crée et l'alimente au premier démarrage si la base est vide) :
+
+```powershell
+$env:DATABASE_URL = 'postgresql://utilisateur:motdepasse@ep-xxxx.neon.tech/neondb?sslmode=require'
+npm.cmd run seed
+```
+
+Déployer une nouvelle version depuis cette machine :
+
+```powershell
+$env:VERCEL_TOKEN = 'vcp_...'
+npx.cmd vercel deploy --prod --yes --token $env:VERCEL_TOKEN --scope fidel-abea
+```
+
+(On peut aussi connecter le dépôt GitHub dans le tableau de bord Vercel pour déployer automatiquement à chaque `git push` sur `main`.)
+
+Tests :
+
+```powershell
+npm.cmd run test:api                                          # suite sur SQLite (53 tests)
+$env:STOCKPILOT_TEST_BACKEND = 'pglite'; npm.cmd run test:api  # même suite sur PostgreSQL embarqué (PGlite)
+```
+
+### Instance locale / tunnel temporaire (secours)
+
+Une instance publique séparée peut aussi être exposée sans toucher aux données locales de `data/stockpilot.db` :
 
 - La tâche planifiée `StockPilot-Public` fait tourner l'application sur le port **3002** avec sa propre base `data/public/stockpilot-public.db` (base de démonstration neuve : TechZone Bénin), `COOKIE_SECURE=true` et `EXPOSE_RESET_TOKEN=false`.
 - La tâche planifiée `StockPilot-Tunnel` lance un tunnel Cloudflare Quick Tunnel (`tools/cloudflared.exe`, protocole HTTP/2) vers le port 3002. Le tunnel redémarre automatiquement s'il se coupe.
@@ -117,26 +152,26 @@ publier-stockpilot.cmd      rem démarre l'instance publique + le tunnel et affi
 adresse-publique.cmd        rem réaffiche l'adresse publique en cours
 ```
 
-L'adresse est de la forme `https://xxxxx.trycloudflare.com`. Elle est **temporaire** : elle change si le tunnel redémarre ou après une reconnexion. Comptes de démonstration : `admin@stockpilot.demo / Admin123!` (administrateur) ou `gestion@stockpilot.demo / Gestion123!` (gestionnaire).
+L'adresse est de la forme `https://xxxxx.trycloudflare.com`. Elle est **temporaire** : elle change si le tunnel redémarre ou après une reconnexion, et dépend de cette machine allumée.
 
-Remarques :
-
-- Le tunnel dépend de cette machine allumée et connectée. Pour une adresse permanente, héberger l'application sur un serveur/VPS ou un service Node.js avec HTTPS et un volume persistant pour `data/`.
+- Pour arrêter cette instance de secours (PowerShell) : `Stop-ScheduledTask -TaskName 'StockPilot-Tunnel','StockPilot-Public'`. Pour supprimer les tâches : `Unregister-ScheduledTask -TaskName 'StockPilot-Tunnel','StockPilot-Public' -Confirm:$false`.
 - Les fichiers statiques et les réponses JSON sont compressés en gzip (`scripts/compress-dist.mjs` + middleware serveur) pour limiter la consommation sur les connexions lentes.
-- Pour arrêter la publication (PowerShell) : `Stop-ScheduledTask -TaskName 'StockPilot-Tunnel','StockPilot-Public'`. Pour supprimer les tâches : `Unregister-ScheduledTask -TaskName 'StockPilot-Tunnel','StockPilot-Public' -Confirm:$false`.
 
 ## Limites connues (mode démonstration)
 
 - **E-mails** : aucun e-mail réel n'est envoyé. La réinitialisation de mot de passe renvoie le jeton directement à l'interface (mention « mode démonstration ») ; définir `EXPOSE_RESET_TOKEN=false` pour le désactiver.
-- **Déploiement** : l'application tourne en local sur un seul processus Node avec SQLite. Pour une mise en production publique, prévoir HTTPS (`COOKIE_SECURE=true`), sauvegardes de `data/stockpilot.db`, et un stockage d'images externe si nécessaire.
+- **Déploiement** : en local l'application tourne sur un processus Node + SQLite (`server/db-sqlite.js`) ; en ligne elle tourne sur Vercel + Neon PostgreSQL (`server/db-postgres.js`). Sur le plan gratuit Neon, la base peut se mettre en veille : la première requête après une période d'inactivité est plus lente, et chaque aller-retour réseau avec l'Europe ajoute ~0,2 s par requête.
 - Les données de démonstration (TechZone Bénin, fournisseurs, clients et numéros) sont **entièrement fictives**.
 
 ## Variables d'environnement
 
 | Variable | Effet |
 | --- | --- |
-| `PORT` | Port HTTP (défaut `3001`) |
+| `PORT` | Port HTTP local (défaut `3001`) |
 | `STOCKPILOT_DB` | Chemin du fichier SQLite (défaut `data/stockpilot.db`) |
+| `DATABASE_URL` | Si définie, utilise PostgreSQL (Neon/Vercel) au lieu de SQLite |
+| `STOCKPILOT_PGLITE_DIR` / `STOCKPILOT_PGLITE` | Mode test : PostgreSQL embarqué PGlite (dossier de données ou `1` pour la mémoire) |
 | `NODE_ENV` | `test` assouplit la limitation de débit pour les tests |
 | `COOKIE_SECURE` | `true` pour n'émettre le cookie que sur HTTPS |
 | `EXPOSE_RESET_TOKEN` | `false` pour ne jamais renvoyer le jeton de réinitialisation |
+| `VERCEL` | Définie automatiquement par Vercel ; désactive `app.listen()` |
