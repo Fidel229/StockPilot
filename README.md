@@ -99,7 +99,8 @@ stockpilot/
 │  ├─ components/     Layout, ui.jsx, ProductFormModal
 │  ├─ context/        AuthContext, ToastContext
 │  └─ lib/            api.js, format.js, export.js
-├─ public/            logos, favicon et visuels produits SVG
+├─ public/            logos, favicon, visuels produits SVG, icônes PWA, manifeste, service worker, page hors connexion
+├─ scripts/           compress-dist.mjs (gzip) et generate-icons.mjs (icônes PWA PNG)
 ├─ tests/api.test.mjs Suite d'intégration API
 ├─ dist/              Build de production du frontend
 └─ data/              Base SQLite (générée)
@@ -136,9 +137,24 @@ npx.cmd vercel deploy --prod --yes --token $env:VERCEL_TOKEN --scope fidel-abea
 Tests :
 
 ```powershell
-npm.cmd run test:api                                          # suite sur SQLite (53 tests)
+npm.cmd run test:api                                          # suite sur SQLite (54 tests)
 $env:STOCKPILOT_TEST_BACKEND = 'pglite'; npm.cmd run test:api  # même suite sur PostgreSQL embarqué (PGlite)
 ```
+
+### Application installable (PWA Windows, Android, iPhone)
+
+StockPilot est une **PWA installable** : la même application web peut être installée comme une application sur ordinateur et sur mobile, sans fichier `.exe` ni `.apk` à télécharger.
+
+- **Page dédiée** : `/telecharger` (publique, accessible avant connexion), avec un lien « Télécharger l'application » dans le pied de page de l'application et des pages de connexion.
+- **Installation** :
+  - **Windows** (Chrome ou Edge) : bouton « Installer StockPilot » sur `/telecharger`, ou menu du navigateur → « Installer StockPilot » / Applications → « Installer ce site en tant qu'application ».
+  - **Android** (Chrome) : bouton « Installer StockPilot » ou menu ⋮ → « Installer l'application » / « Ajouter à l'écran d'accueil ».
+  - **iPhone / iPad** (Safari) : Partager → « Sur l'écran d'accueil ».
+- **Fichiers** : `public/manifest.webmanifest`, `public/sw.js` (service worker), `public/offline.html` (écran hors connexion), `public/icons/*.png` (générés par `npm.cmd run icons`, script `scripts/generate-icons.mjs`).
+- **Fonctionnement en ligne uniquement** : les appels `/api/*` ne sont jamais mis en cache et le service worker n'intercepte pas les données. Sans connexion, une navigation affiche `offline.html` (« Vous êtes hors connexion ») ; aucune opération de stock n'est enregistrée hors ligne. Les données restent synchronisées entre les appareils via le serveur.
+- **Mise à jour du cache** : incrémenter `VERSION` dans `public/sw.js` lorsqu'on modifie `public/offline.html` ou la liste `PRECACHE`.
+- **En-têtes** : `vercel.json` et `server/index.js` servent `/sw.js`, `/manifest.webmanifest` et `/offline.html` sans cache long, pour que les mises à jour soient prises en compte rapidement.
+- **Versions natives `.exe` / `.apk`** (facultatif, non incluses) : si des fichiers téléchargeables sont souhaités plus tard, on peut envelopper le même site avec Electron/Tauri (Windows) ou Capacitor (Android) et héberger les fichiers dans GitHub Releases. L'application resterait en ligne (mêmes données Vercel/Neon).
 
 ### Instance locale / tunnel temporaire (secours)
 
@@ -161,6 +177,7 @@ L'adresse est de la forme `https://xxxxx.trycloudflare.com`. Elle est **temporai
 
 - **E-mails** : aucun e-mail réel n'est envoyé. La réinitialisation de mot de passe renvoie le jeton directement à l'interface (mention « mode démonstration ») ; définir `EXPOSE_RESET_TOKEN=false` pour le désactiver.
 - **Déploiement** : en local l'application tourne sur un processus Node + SQLite (`server/db-sqlite.js`) ; en ligne elle tourne sur Vercel + Neon PostgreSQL (`server/db-postgres.js`). Sur le plan gratuit Neon, la base peut se mettre en veille : la première requête après une période d'inactivité est plus lente, et chaque aller-retour réseau avec l'Europe ajoute ~0,2 s par requête.
+- **PWA / hors ligne** : l'application installée (Windows, Android, iPhone) nécessite une connexion Internet pour se connecter et pour toute lecture ou écriture du stock ; hors connexion, un écran d'attente s'affiche (pas de mode hors ligne avec synchronisation différée).
 - Les données de démonstration (TechZone Bénin, fournisseurs, clients et numéros) sont **entièrement fictives**.
 
 ## Variables d'environnement

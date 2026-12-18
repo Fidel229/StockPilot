@@ -940,6 +940,41 @@ async function main() {
     const asset = await fetch(`${BASE}/favicon.svg`);
     expectEq(asset.status, 200, 'fichier statique favicon.svg');
   });
+  await step('Les ressources PWA sont servies (manifeste, service worker, icônes, page hors connexion, page /telecharger)', async () => {
+    const html = await (await fetch(`${BASE}/`)).text();
+    expectTrue(html.includes('rel="manifest" href="/manifest.webmanifest"'), 'manifeste référencé dans index.html');
+    expectTrue(html.includes('apple-touch-icon'), 'icône Apple référencée');
+
+    const manifestRes = await fetch(`${BASE}/manifest.webmanifest`);
+    expectEq(manifestRes.status, 200, 'manifeste servi');
+    expectTrue((manifestRes.headers.get('content-type') || '').includes('manifest+json'), 'content-type du manifeste');
+    expectTrue((manifestRes.headers.get('cache-control') || '').includes('no-cache'), 'manifeste non mis en cache');
+    const manifest = await manifestRes.json();
+    expectEq(manifest.start_url, '/', 'start_url du manifeste');
+    expectEq(manifest.display, 'standalone', 'mode standalone');
+    expectTrue(manifest.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'), 'icône maskable 512x512');
+
+    const sw = await fetch(`${BASE}/sw.js`);
+    expectEq(sw.status, 200, 'service worker servi');
+    expectTrue((sw.headers.get('content-type') || '').includes('javascript'), 'content-type du service worker');
+    expectTrue((sw.headers.get('cache-control') || '').includes('no-cache'), 'service worker non mis en cache');
+    const swText = await sw.text();
+    expectTrue(swText.includes('/offline.html') && swText.includes("url.pathname.startsWith('/api/')"), 'service worker : hors connexion et API non mise en cache');
+
+    for (const icon of ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png']) {
+      const res = await fetch(`${BASE}${icon}`);
+      expectEq(res.status, 200, `icône ${icon}`);
+      expectTrue((res.headers.get('content-type') || '').includes('image/png'), `type PNG ${icon}`);
+    }
+
+    const offline = await fetch(`${BASE}/offline.html`);
+    expectEq(offline.status, 200, 'page hors connexion servie');
+    expectTrue((await offline.text()).includes('hors connexion'), 'contenu de la page hors connexion');
+
+    const page = await fetch(`${BASE}/telecharger`);
+    expectEq(page.status, 200, 'route /telecharger (fallback SPA)');
+    expectTrue((await page.text()).includes('<div id="root">'), 'HTML du build pour /telecharger');
+  });
 
   await stopServer();
   removeDbFiles();

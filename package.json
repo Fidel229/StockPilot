@@ -11,6 +11,7 @@
     "build": "vite build && node scripts/compress-dist.mjs",
     "start": "node server/index.js",
     "seed": "node server/reset.js",
+    "icons": "node scripts/generate-icons.mjs",
     "test:api": "node tests/api.test.mjs"
   },
   "dependencies": {

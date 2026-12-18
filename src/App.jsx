@@ -15,6 +15,7 @@ import SupplierDetailPage from './pages/SupplierDetail.jsx';
 import HistoryPage from './pages/History.jsx';
 import ReportsPage from './pages/Reports.jsx';
 import SettingsPage from './pages/Settings.jsx';
+import DownloadPage from './pages/Download.jsx';
 
 function FullScreenLoader({ label = 'Chargement de StockPilot…' }) {
   return (
@@ -81,6 +82,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <Routes>
+        <Route path="/telecharger" element={<DownloadPage />} />
         <Route path="/login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
         <Route path="/inscription" element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
         <Route path="/mot-de-passe-oublie" element={<PublicOnlyRoute><ForgotPasswordPage /></PublicOnlyRoute>} />

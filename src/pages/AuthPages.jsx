@@ -145,6 +145,13 @@ function AuthShell({ children, wide = false }) {
           </div>
           {children}
           <p className="mt-6 text-center text-[11px] text-slate-400">
+            <Link
+              to="/telecharger"
+              className="font-semibold text-slate-500 underline-offset-2 transition hover:text-electric-600 hover:underline"
+            >
+              Télécharger l&apos;application
+            </Link>
+            <span className="mx-1.5 text-slate-300">·</span>
             <a
               href="https://dameo.vercel.app"
               target="_blank"

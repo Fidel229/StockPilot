@@ -104,6 +104,23 @@ app.use('/api', (_req, _res, next) => next(new HttpError(404, 'Ressource introuv
 const distDir = path.join(__dirname, '..', 'dist');
 const indexHtml = path.join(distDir, 'index.html');
 if (fs.existsSync(indexHtml)) {
+  // Fichiers PWA : pas de cache long, pour que le service worker et le manifeste se mettent à jour vite.
+  const pwaFiles = {
+    '/sw.js': { file: 'sw.js', type: 'application/javascript; charset=utf-8' },
+    '/manifest.webmanifest': { file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8' },
+    '/offline.html': { file: 'offline.html', type: 'text/html; charset=utf-8' },
+  };
+  app.get(Object.keys(pwaFiles), (req, res, next) => {
+    const entry = pwaFiles[req.path];
+    if (!entry) return next();
+    const filePath = path.join(distDir, entry.file);
+    if (!fs.existsSync(filePath)) return next();
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    if (entry.file === 'sw.js') res.setHeader('Service-Worker-Allowed', '/');
+    res.setHeader('Content-Type', entry.type);
+    return res.sendFile(filePath);
+  });
+
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     if (!/\bgzip\b/.test(req.headers['accept-encoding'] || '')) return next();

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0C1938" />
+    <title>Hors connexion — StockPilot</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100dvh;
+        padding: 24px;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #111827;
+        background:
+          radial-gradient(900px 500px at 10% -10%, rgba(47, 107, 255, 0.18), transparent 60%),
+          radial-gradient(700px 500px at 110% 110%, rgba(12, 25, 56, 0.16), transparent 60%),
+          #f4f6fb;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 460px;
+        padding: 36px 30px 30px;
+        text-align: center;
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 24px;
+        box-shadow: 0 24px 60px -24px rgba(12, 25, 56, 0.35);
+      }
+      .brand {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        gap: 12px;
+        margin: 0 auto 26px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #2f6bff, #081128);
+        box-shadow: 0 10px 24px -10px rgba(31, 84, 235, 0.7);
+      }
+      .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+      .brand-name span { color: #2f6bff; }
+      .brand-sub { display: block; margin-top: 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #94a3b8; }
+      .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        background: #fff7ed;
+        color: #d97706;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+      p { margin: 12px 0 0; font-size: 14px; line-height: 1.65; color: #64748b; }
+      .note {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: #475569;
+        text-align: left;
+      }
+      .note strong { color: #1e293b; }
+      .actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+      button {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        height: 46px;
+        padding: 0 22px;
+        border-radius: 14px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        background: #2f6bff;
+        box-shadow: 0 10px 24px -12px rgba(47, 107, 255, 0.9);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      button:hover { background: #1f54eb; }
+      button:active { transform: translateY(1px); }
+      .credit { margin-top: 22px; font-size: 11px; color: #94a3b8; }
+      .credit a { color: #64748b; font-weight: 600; text-decoration: none; }
+      .credit a:hover { color: #1f54eb; text-decoration: underline; }
+      .status { margin-top: 10px; font-size: 12px; color: #16a34a; min-height: 16px; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <a class="brand" href="/" aria-label="StockPilot">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z" />
+            <path d="M4 8.5 12 13l8-4.5M12 13v7" stroke="#9DB8FF" />
+          </svg>
+        </span>
+        <span style="text-align: left">
+          <span class="brand-name">Stock<span>Pilot</span></span>
+          <span class="brand-sub">Gestion de stock</span>
+        </span>
+      </a>
+
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 8.5a15 15 0 0 1 20 0" />
+          <path d="M5 12a10.5 10.5 0 0 1 14 0" />
+          <path d="M8.5 15.5a5.5 5.5 0 0 1 7 0" />
+          <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none" />
+          <path d="M3 3l18 18" />
+        </svg>
+      </div>
+
+      <h1>Vous êtes hors connexion</h1>
+      <p>
+        StockPilot n’arrive pas à joindre le serveur. Vérifiez votre connexion Wi-Fi ou vos données mobiles, puis réessayez.
+      </p>
+
+      <div class="note">
+        <strong>Une connexion Internet est nécessaire</strong> pour vous connecter et consulter ou modifier le stock. Vos données
+        restent enregistrées sur le serveur : rien n’a été perdu.
+      </div>
+
+      <div class="actions">
+        <button id="retry" type="button">Réessayer</button>
+      </div>
+      <div class="status" id="status" role="status"></div>
+
+      <p class="credit">
+        <a href="https://dameo.vercel.app" target="_blank" rel="noopener noreferrer">Réalisé par DAMEO</a>
+      </p>
+    </main>
+
+    <script>
+      const statusEl = document.getElementById('status');
+      document.getElementById('retry').addEventListener('click', () => window.location.reload());
+      window.addEventListener('online', () => {
+        statusEl.textContent = 'Connexion rétablie, rechargement…';
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>
