@@ -528,6 +528,15 @@ export default function Layout() {
         </main>
         <footer className="border-t border-slate-200/60 px-6 py-4 text-center text-[11px] text-slate-400 lg:px-8">
           StockPilot — Gardez le contrôle sur votre stock. Les données de démonstration sont fictives.
+          <span className="mx-1.5 text-slate-300">·</span>
+          <a
+            href="https://dameo.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-slate-500 underline-offset-2 transition hover:text-electric-600 hover:underline"
+          >
+            Réalisé par DAMEO
+          </a>
         </footer>
       </div>
     </div>
